@@ -36,12 +36,13 @@ export function Hero() {
             >
               Register on Luma
             </ExternalLink>
-            <ExternalLink
-              href={event.discordUrl}
-              className="inline-flex items-center justify-center rounded-full border border-cta/45 bg-white/5 px-6 py-3 text-center font-semibold text-snow transition hover:bg-white/10"
+            <button
+              type="button"
+              disabled
+              className="inline-flex cursor-not-allowed items-center justify-center rounded-full border border-dashed border-cta/45 bg-white/5 px-6 py-3 text-center font-semibold text-fog"
             >
-              Join Discord
-            </ExternalLink>
+              Community channel coming soon
+            </button>
             <a
               href="/ai-genesis-hacks.ics"
               className="inline-flex items-center justify-center rounded-full border border-cta/45 px-6 py-3 text-center font-semibold text-fog transition hover:bg-white/5 hover:text-snow"

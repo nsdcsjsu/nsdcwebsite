@@ -12,7 +12,6 @@ test('identity and primary CTA are present', async ({ page }) => {
 
 test('confirmed external actions point to correct URLs', async ({ page }) => {
   await expect(page.locator('a[href="https://luma.com/sxb7ae0h"]').first()).toHaveAttribute('href', 'https://luma.com/sxb7ae0h');
-  await expect(page.locator('a[href="https://discord.gg/qeuDjHztQF"]').first()).toBeVisible();
   await expect(page.locator('a[href="mailto:nsdcsjsu@gmail.com"]').first()).toBeVisible();
   await expect(page.locator('a[href="https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md"]').first()).toBeVisible();
 });
@@ -121,4 +120,55 @@ test('nav opens dedicated pages and back/forward work', async ({ page }) => {
   await expect(page.locator('#sponsors')).toBeVisible();
   await page.getByRole('link', { name: 'AI Genesis Hacks home' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/AI Genesis Hacks/i);
+});
+
+const placeholder = 'Community channel coming soon';
+
+test('hero community placeholder is disabled, unlinked and not focusable', async ({ page }) => {
+  const button = page.getByRole('button', { name: placeholder, exact: true });
+  await expect(button).toBeVisible();
+  await expect(button).toBeDisabled();
+  await expect(page.getByRole('link', { name: placeholder })).toHaveCount(0);
+  await button.evaluate((el: HTMLElement) => el.focus());
+  await expect(button).not.toBeFocused();
+  await button.click({ force: true });
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('footer community placeholder is plain text', async ({ page }) => {
+  const item = page.locator('footer').getByText(placeholder, { exact: true });
+  await expect(item).toBeVisible();
+  await expect(item.locator('a, button')).toHaveCount(0);
+  await expect(page.locator('footer a', { hasText: placeholder })).toHaveCount(0);
+});
+
+test('no Discord links or labels remain on any page, and registration still works', async ({ page }) => {
+  for (const route of ['/', '/organizers', '/sponsors']) {
+    await page.goto(route);
+    await expect(page.locator('footer')).toBeVisible();
+    await expect(page.locator('a[href*="discord"]')).toHaveCount(0);
+    expect(await page.content()).not.toMatch(/discord/i);
+    await expect(page.locator('a[href="https://luma.com/sxb7ae0h"]').first()).toBeVisible();
+  }
+});
+
+test('community FAQ and calendar file announce the coming channel', async ({ page, request }) => {
+  await expect(page.locator('#faq')).toContainText('A community channel is coming soon.');
+  const ics = (await (await request.get('/ai-genesis-hacks.ics')).text()).replace(/\r?\n /g, '');
+  expect(ics).toContain(placeholder);
+  expect(ics).not.toMatch(/discord/i);
+});
+
+test('hero actions do not overlap or overflow on narrow screens', async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const button = page.getByRole('button', { name: placeholder });
+    const box = (await button.boundingBox())!;
+    const calendar = (await page.getByRole('link', { name: 'Add to calendar' }).boundingBox())!;
+    const register = (await page.getByRole('link', { name: 'Register on Luma' }).first().boundingBox())!;
+    expect(box.y).toBeGreaterThanOrEqual(register.y + register.height);
+    expect(calendar.y).toBeGreaterThanOrEqual(box.y + box.height);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    expect(await button.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
 });

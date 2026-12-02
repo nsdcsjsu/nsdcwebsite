@@ -15,7 +15,6 @@ export const event = {
   minimumAge: 18,
   maximumTeamSize: 4,
   registrationUrl: 'https://luma.com/sxb7ae0h',
-  discordUrl: 'https://discord.gg/qeuDjHztQF',
   contactEmail: 'nsdcsjsu@gmail.com',
   codeOfConductUrl: 'https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md',
   // Deliberately null until events approves live destinations.
@@ -113,7 +112,7 @@ export const event = {
     },
     {
       question: 'Is there a community chat?',
-      answer: 'Yes. Join the Discord using the link in the header and footer.',
+      answer: 'A community channel is coming soon.',
     },
     {
       question: 'What are the rules?',

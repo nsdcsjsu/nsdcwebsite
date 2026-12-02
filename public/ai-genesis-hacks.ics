@@ -26,7 +26,9 @@ DTSTAMP:20261117T000000Z
 DTSTART;TZID=America/Los_Angeles:20270213T083000
 DTEND;TZID=America/Los_Angeles:20270213T193000
 SUMMARY:AI Genesis Hacks
-DESCRIPTION:One-day in-person hackathon organized by the National Student Data Corps at San Jose State University. Impact. Security. Intelligence.\nRegister: https://luma.com/sxb7ae0h\nDiscord: https://discord.gg/qeuDjHztQF
+DESCRIPTION:One-day in-person hackathon organized by the National Student 
+ Data Corps at San Jose State University. Impact. Security. Intelligence.\
+ nRegister: https://luma.com/sxb7ae0h\nCommunity channel coming soon
 LOCATION:San Jose State University
 URL:https://luma.com/sxb7ae0h
 END:VEVENT
