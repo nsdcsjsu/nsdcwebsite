@@ -7,7 +7,7 @@ AI Genesis Hacks is a one-day, in-person hackathon at San Jose State University.
 
 🌐 **Website:** TBD
 📝 **Register:** https://luma.com/sxb7ae0h
-💬 **Discord:** https://discord.gg/qeuDjHztQF 
+💬 **Community:** Community channel coming soon 
 📧 **Contact:** nsdcsjsu@gmail.com
 
 ---

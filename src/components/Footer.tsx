@@ -40,11 +40,7 @@ export function Footer() {
                 {event.contactEmail}
               </a>
             </li>
-            <li>
-              <ExternalLink href={event.discordUrl} className="text-snow hover:text-cta">
-                Discord
-              </ExternalLink>
-            </li>
+            <li className="text-fog">Community channel coming soon</li>
             <li>
               <ExternalLink href={event.registrationUrl} className="text-snow hover:text-cta">
                 Register on Luma

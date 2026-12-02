@@ -51,9 +51,14 @@ describe('approved README-derived content contract', () => {
 
   it('keeps URLs and contact information exact', () => {
     expect(event.registrationUrl).toBe('https://luma.com/sxb7ae0h');
-    expect(event.discordUrl).toBe('https://discord.gg/qeuDjHztQF');
     expect(event.contactEmail).toBe('nsdcsjsu@gmail.com');
     expect(event.codeOfConductUrl).toBe('https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md');
+  });
+
+  it('announces the community channel without configuring a platform', () => {
+    expect(event).not.toHaveProperty('discordUrl');
+    expect(event.faq.find(f => f.question === 'Is there a community chat?')?.answer).toBe('A community channel is coming soon.');
+    expect(JSON.stringify(event)).not.toMatch(/discord/i);
   });
 
   it('does not fabricate pending info', () => {
