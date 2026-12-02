@@ -18,7 +18,7 @@ test('confirmed external actions point to correct URLs', async ({ page }) => {
 });
 
 test('all required semantic sections exist', async ({ page }) => {
-  for (const id of ['about', 'tracks', 'schedule', 'awards', 'sponsors', 'faq', 'rules', 'organizers']) {
+  for (const id of ['about', 'tracks', 'schedule', 'awards', 'faq', 'rules']) {
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   }
 });
@@ -84,4 +84,41 @@ test('mobile navigation is accessible', async ({ page, isMobile }) => {
   await expect(menu).toBeVisible();
   await menu.click();
   await expect(page.getByRole('navigation').getByRole('link', { name: /tracks/i }).first()).toBeVisible();
+});
+
+test('venue reads exactly San Jose State University with no pending notice', async ({ page }) => {
+  await expect(page.getByText('San Jose State University', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText(/confirmation pending/i)).toHaveCount(0);
+});
+
+test('track cards have no emoji', async ({ page }) => {
+  const text = await page.locator('#tracks').innerText();
+  expect(text).not.toMatch(/\p{Extended_Pictographic}/u);
+});
+
+for (const [route, name] of [['/organizers', 'Organizers'], ['/sponsors', 'Sponsors']] as const) {
+  test(`${route} renders as a dedicated page and survives reload`, async ({ page }) => {
+    await page.goto(route);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator(`#${route.slice(1)}`)).toHaveCount(1);
+    await expect(page.locator('#tracks')).toHaveCount(0);
+    await page.reload();
+    await expect(page.locator(`#${route.slice(1)}`)).toHaveCount(1);
+    if (await page.getByRole('button', { name: 'Open menu' }).isVisible()) await page.getByRole('button', { name: 'Open menu' }).click();
+    await expect(page.locator('a[aria-current="page"]', { hasText: name })).toHaveCount(1);
+  });
+}
+
+test('nav opens dedicated pages and back/forward work', async ({ page }) => {
+  const menu = page.getByRole('button', { name: 'Open menu' });
+  if (await menu.isVisible()) await menu.click();
+  await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Sponsors' }).click();
+  await expect(page).toHaveURL(/\/sponsors$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator('#tracks')).toBeVisible();
+  await page.goForward();
+  await expect(page.locator('#sponsors')).toBeVisible();
+  await page.getByRole('link', { name: 'AI Genesis Hacks home' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/AI Genesis Hacks/i);
 });

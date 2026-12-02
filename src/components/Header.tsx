@@ -1,34 +1,46 @@
 import { useEffect, useState } from 'react';
 import { event } from '../data/event';
-import { sectionNav } from '../data/nav';
+import { pageNav, sectionNav } from '../data/nav';
 import { cn } from '../lib/cn';
 import { ExternalLink } from './ExternalLink';
 import { Logo } from './Logo';
+import { Link, type PagePath } from '../lib/router';
 
-function NavLinks({ onNavigate, compact }: { onNavigate?: () => void; compact?: boolean }) {
+const linkClass = (compact?: boolean) =>
+  cn(
+    'block text-snow hover:bg-white/5',
+    compact
+      ? 'rounded-full px-2.5 py-1.5 text-sm text-fog hover:text-snow'
+      : 'rounded-xl px-3 py-3 text-base',
+  );
+
+function NavLinks({ onNavigate, compact, path }: { onNavigate?: () => void; compact?: boolean; path: PagePath }) {
   return (
     <ul className={cn('flex gap-1', compact ? 'flex-wrap' : 'flex-col')}>
       {sectionNav.map((item) => (
         <li key={item.id}>
-          <a
-            href={`#${item.id}`}
-            className={cn(
-              'block text-snow hover:bg-white/5',
-              compact
-                ? 'rounded-full px-2.5 py-1.5 text-sm text-fog hover:text-snow'
-                : 'rounded-xl px-3 py-3 text-base',
-            )}
+          <a href={`/#${item.id}`} className={linkClass(compact)} onClick={onNavigate}>
+            {item.label}
+          </a>
+        </li>
+      ))}
+      {pageNav.map((item) => (
+        <li key={item.to}>
+          <Link
+            to={item.to}
+            className={cn(linkClass(compact), path === item.to && 'font-semibold text-cta')}
+            aria-current={path === item.to ? 'page' : undefined}
             onClick={onNavigate}
           >
             {item.label}
-          </a>
+          </Link>
         </li>
       ))}
     </ul>
   );
 }
 
-export function Header() {
+export function Header({ path }: { path: PagePath }) {
   const [open, setOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
 
@@ -62,9 +74,9 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-line bg-void/80 backdrop-blur-xl">
       <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
         <div className="flex items-center gap-2 sm:gap-3">
-          <a href="/" className="min-w-0 shrink-0" aria-label="AI Genesis Hacks home">
+          <Link to="/" className="flex min-w-0" aria-label="AI Genesis Hacks home">
             <Logo />
-          </a>
+          </Link>
           <ExternalLink
             href={event.registrationUrl}
             className="ml-auto inline-flex shrink-0 items-center rounded-full bg-cta px-3 py-2 text-sm font-semibold text-cta-ink transition hover:brightness-110"
@@ -88,13 +100,13 @@ export function Header() {
         </div>
         {isDesktop ? (
           <nav aria-label="Primary" className="mt-2">
-            <NavLinks compact />
+            <NavLinks compact path={path} />
           </nav>
         ) : null}
       </div>
       {!isDesktop && open ? (
         <nav id="site-navigation" aria-label="Primary" className="border-t border-line bg-abyss px-4 py-3">
-          <NavLinks onNavigate={() => setOpen(false)} />
+          <NavLinks path={path} onNavigate={() => setOpen(false)} />
         </nav>
       ) : null}
     </header>

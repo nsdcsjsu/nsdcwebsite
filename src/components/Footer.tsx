@@ -1,5 +1,6 @@
 import { event } from '../data/event';
-import { sectionNav } from '../data/nav';
+import { pageNav, sectionNav } from '../data/nav';
+import { Link } from '../lib/router';
 import { ExternalLink } from './ExternalLink';
 import { Logo } from './Logo';
 
@@ -13,13 +14,20 @@ export function Footer() {
           <p className="mt-3 text-sm text-fog">Organized by {event.organizerName}.</p>
         </div>
         <div>
-          <p className="text-xs tracking-[0.16em] text-fog uppercase">On this page</p>
+          <p className="text-xs tracking-[0.16em] text-fog uppercase">Explore</p>
           <ul className="mt-3 space-y-2">
             {sectionNav.map((item) => (
               <li key={item.id}>
-                <a href={`#${item.id}`} className="text-sm text-snow hover:text-cta">
+                <a href={`/#${item.id}`} className="text-sm text-snow hover:text-cta">
                   {item.label}
                 </a>
+              </li>
+            ))}
+            {pageNav.map((item) => (
+              <li key={item.to}>
+                <Link to={item.to} className="text-sm text-snow hover:text-cta">
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>

@@ -1,26 +1,43 @@
 import type { EventTrack } from '../data/event';
 import { cn } from '../lib/cn';
 
-const themes: Record<string, { ring: string; glow: string; icon: string }> = {
-  impact: { ring: 'border-impact/40', glow: 'bg-impact', icon: '🌍' },
-  security: { ring: 'border-security/40', glow: 'bg-security', icon: '🔒' },
-  intelligence: { ring: 'border-intelligence/40', glow: 'bg-intelligence', icon: '🧠' },
+const themes: Record<string, { ring: string; glow: string; letter: string; rule: string }> = {
+  impact: { ring: 'border-impact/55', glow: 'bg-impact', letter: 'text-impact', rule: 'bg-impact' },
+  security: { ring: 'border-security/60', glow: 'bg-security', letter: 'text-security', rule: 'bg-security' },
+  intelligence: {
+    ring: 'border-intelligence/70',
+    glow: 'bg-intelligence',
+    letter: 'text-intelligence',
+    rule: 'bg-intelligence',
+  },
 };
 
 type TrackCardProps = {
   track: EventTrack;
+  index: number;
 };
 
-export function TrackCard({ track }: TrackCardProps) {
+export function TrackCard({ track, index }: TrackCardProps) {
   const theme = themes[track.id] ?? themes.impact;
+  const number = String(index + 1).padStart(2, '0');
   return (
-    <article className={cn('relative overflow-hidden rounded-3xl border bg-panel/80 p-6', theme.ring)}>
+    <article className={cn('bezel relative overflow-hidden rounded-2xl border bg-panel/80 p-6', theme.ring)}>
       <span className={cn('absolute top-0 left-0 h-1 w-full', theme.glow)} aria-hidden="true" />
-      <p className="text-2xl" aria-hidden="true">
-        {theme.icon}
+      <span
+        className={cn(
+          'pointer-events-none absolute -top-2 right-3 font-display text-8xl leading-none font-bold opacity-15 select-none',
+          theme.letter,
+        )}
+        aria-hidden="true"
+      >
+        {number}
+      </span>
+      <p className="relative font-display text-xs font-semibold tracking-[0.22em] text-fog uppercase">
+        Track {number}
       </p>
-      <h3 className="mt-4 font-display text-2xl font-bold text-snow">{track.name}</h3>
-      <p className="mt-3 text-sm leading-relaxed text-fog sm:text-base">{track.description}</p>
+      <h3 className="relative mt-3 font-display text-3xl font-bold tracking-tight text-snow">{track.name}</h3>
+      <span className={cn('relative mt-4 block h-0.5 w-12 rounded-full', theme.rule)} aria-hidden="true" />
+      <p className="relative mt-4 text-sm leading-relaxed text-fog sm:text-base">{track.description}</p>
     </article>
   );
 }

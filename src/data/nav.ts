@@ -3,8 +3,11 @@ export const sectionNav = [
   { id: 'tracks', label: 'Tracks' },
   { id: 'schedule', label: 'Schedule' },
   { id: 'awards', label: 'Awards' },
-  { id: 'sponsors', label: 'Sponsors' },
   { id: 'faq', label: 'FAQ' },
   { id: 'rules', label: 'Rules' },
-  { id: 'organizers', label: 'Organizers' },
+] as const;
+
+export const pageNav = [
+  { to: '/sponsors', label: 'Sponsors' },
+  { to: '/organizers', label: 'Organizers' },
 ] as const;

@@ -10,7 +10,7 @@ export const event = {
   tagline: 'Impact. Security. Intelligence.',
   date: '2027-02-13',
   timezone: 'America/Los_Angeles',
-  location: { label: 'San Jose State University Ballroom', approval: 'needs_event_approval' as ApprovalStatus },
+  location: { label: 'San Jose State University', approval: 'needs_event_approval' as ApprovalStatus },
   free: true,
   minimumAge: 18,
   maximumTeamSize: 4,
@@ -76,7 +76,7 @@ export const event = {
     {
       question: 'Where is it held?',
       answer:
-        'The planned venue is the San Jose State University Ballroom. Final venue confirmation is still pending, and this page will be updated when events leadership approves the booking.',
+        'The event is held at San Jose State University.',
     },
     {
       question: 'Who can participate?',

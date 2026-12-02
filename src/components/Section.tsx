@@ -8,9 +8,11 @@ type SectionProps = {
   description?: string;
   children: ReactNode;
   className?: string;
+  headingLevel?: 'h1' | 'h2';
 };
 
-export function Section({ id, eyebrow, title, description, children, className }: SectionProps) {
+export function Section({ id, eyebrow, title, description, children, className, headingLevel = 'h2' }: SectionProps) {
+  const Heading = headingLevel;
   const headingId = `${id}-heading`;
   return (
     <section
@@ -22,12 +24,12 @@ export function Section({ id, eyebrow, title, description, children, className }
         <p className="font-display text-xs font-semibold tracking-[0.22em] text-cta uppercase">
           {eyebrow}
         </p>
-        <h2
+        <Heading
           id={headingId}
           className="mt-3 max-w-3xl font-display text-3xl font-bold tracking-tight text-snow sm:text-4xl"
         >
           {title}
-        </h2>
+        </Heading>
         {description ? (
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-fog sm:text-lg">{description}</p>
         ) : null}
