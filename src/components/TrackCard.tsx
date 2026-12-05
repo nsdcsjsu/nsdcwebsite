@@ -10,6 +10,7 @@ const themes: Record<string, { ring: string; glow: string; letter: string; rule:
     letter: 'text-intelligence',
     rule: 'bg-intelligence',
   },
+  adobe: { ring: 'border-cta/60', glow: 'bg-cta', letter: 'text-cta', rule: 'bg-cta' },
 };
 
 type TrackCardProps = {

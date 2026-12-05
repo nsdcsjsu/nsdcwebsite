@@ -21,7 +21,7 @@ export const event = {
   devpostUrl: null as string | null,
   rulesUrl: null as string | null,
   prizePoolAmount: null as number | null,
-  sponsors: [] as { name: string; image: string; href?: string }[],
+  sponsors: [{ name: 'Adobe', image: '/brand/sponsors/adobe-wordmark.svg' }] as { name: string; image?: string; href?: string }[],
   organizers: [] as { name: string; title?: string; image?: string }[],
   organizerName: 'National Student Data Corps at San Jose State University',
   summary:
@@ -36,12 +36,13 @@ export const event = {
     { id: 'impact', name: 'Impact', description: 'Build technology that makes a real difference in people\'s lives: education, health, accessibility, sustainability or community support.' },
     { id: 'security', name: 'Security', description: 'Build technology that protects people, data and systems: privacy, cybersecurity, fraud prevention and digital safety.' },
     { id: 'intelligence', name: 'Intelligence', description: 'Build AI and machine-learning solutions to solve problems, automate tasks and create smarter experiences.' },
+    { id: 'adobe', name: 'Best Use of Adobe Suite', description: 'Details for this Adobe track will be announced soon.' },
   ] satisfies EventTrack[],
   awards: [
-    { name: 'Best Overall Project' },
     { name: 'Best Impact Track Project' },
     { name: 'Best Security Track Project' },
     { name: 'Best Intelligence Track Project' },
+    { name: 'Best Use of Adobe Suite' },
   ] satisfies Award[],
   schedule: [
     { time: '08:30', activity: 'Registration and check-in, breakfast, networking, and team formation' },
@@ -103,7 +104,7 @@ export const event = {
     {
       question: 'What are the tracks?',
       answer:
-        'Teams choose one track when submitting: Impact, Security, or Intelligence. Every project is also eligible for Best Overall.',
+        'Teams choose one track when submitting: Impact, Security, Intelligence, or Best Use of Adobe Suite.',
     },
     {
       question: 'What do participants get?',

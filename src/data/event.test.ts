@@ -7,10 +7,10 @@ const expectedTimes = [
   '18:30', '19:00', '19:15', '19:30',
 ];
 const awardNames = [
-  'Best Overall Project',
   'Best Impact Track Project',
   'Best Security Track Project',
   'Best Intelligence Track Project',
+  'Best Use of Adobe Suite',
 ];
 
 describe('approved README-derived content contract', () => {
@@ -28,9 +28,9 @@ describe('approved README-derived content contract', () => {
     expect(event.maximumTeamSize).toBe(4);
   });
 
-  it('has exactly three distinct tracks', () => {
-    expect(event.tracks.map(t => t.name)).toEqual(['Impact', 'Security', 'Intelligence']);
-    expect(new Set(event.tracks.map(t => t.id)).size).toBe(3);
+  it('has exactly four distinct tracks', () => {
+    expect(event.tracks.map(t => t.name)).toEqual(['Impact', 'Security', 'Intelligence', 'Best Use of Adobe Suite']);
+    expect(new Set(event.tracks.map(t => t.id)).size).toBe(4);
     for (const track of event.tracks) expect(track.description.length).toBeGreaterThan(30);
   });
 
@@ -65,7 +65,8 @@ describe('approved README-derived content contract', () => {
     expect(event.devpostUrl).toBeNull();
     expect(event.rulesUrl).toBeNull();
     expect(event.prizePoolAmount).toBeNull();
-    expect(event.sponsors).toHaveLength(0);
+    expect(event.sponsors.map(s => s.name)).toEqual(['Adobe']);
+    expect(JSON.stringify(event)).not.toMatch(/best overall/i);
     expect(event.location.approval).toBe('needs_event_approval');
   });
 });
