@@ -27,9 +27,13 @@ test('three tracks and four awards are represented', async ({ page }) => {
   for (const track of ['Impact', 'Security', 'Intelligence']) {
     await expect(tracks.getByRole('heading', { name: track, exact: true })).toBeVisible();
   }
+  await expect(tracks.getByRole('heading', { level: 3 })).toHaveCount(3);
   const awards = page.locator('#awards');
+  const prizeLogo = awards.locator('li', { hasText: 'Best Use of Adobe Suite' }).getByRole('img', { name: 'Sponsored by Adobe' });
+  await prizeLogo.scrollIntoViewIfNeeded();
+  await expect.poll(() => prizeLogo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   for (const award of [
-    'Best Overall Project', 'Best Impact Track Project',
+    'Best Use of Adobe Suite', 'Best Impact Track Project',
     'Best Security Track Project', 'Best Intelligence Track Project',
   ]) {
     await expect(awards.getByText(award, { exact: true })).toBeVisible();
@@ -171,4 +175,12 @@ test('hero actions do not overlap or overflow on narrow screens', async ({ page 
     expect(box.x + box.width).toBeLessThanOrEqual(width);
     expect(await button.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   }
+});
+
+test('Adobe is listed as a sponsor and Best Overall is gone', async ({ page }) => {
+  expect(await page.content()).not.toMatch(/best overall/i);
+  await page.goto('/sponsors');
+  const logo = page.locator('#sponsors li').getByRole('img', { name: 'Adobe', exact: true });
+  await expect(logo).toBeVisible();
+  await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
 });
