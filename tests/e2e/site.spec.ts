@@ -22,12 +22,16 @@ test('all required semantic sections exist', async ({ page }) => {
   }
 });
 
-test('four tracks and four awards are represented', async ({ page }) => {
+test('three tracks and four awards are represented', async ({ page }) => {
   const tracks = page.locator('#tracks');
-  for (const track of ['Impact', 'Security', 'Intelligence', 'Best Use of Adobe Suite']) {
+  for (const track of ['Impact', 'Security', 'Intelligence']) {
     await expect(tracks.getByRole('heading', { name: track, exact: true })).toBeVisible();
   }
+  await expect(tracks.getByRole('heading', { level: 3 })).toHaveCount(3);
   const awards = page.locator('#awards');
+  const prizeLogo = awards.locator('li', { hasText: 'Best Use of Adobe Suite' }).getByRole('img', { name: 'Sponsored by Adobe' });
+  await prizeLogo.scrollIntoViewIfNeeded();
+  await expect.poll(() => prizeLogo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   for (const award of [
     'Best Use of Adobe Suite', 'Best Impact Track Project',
     'Best Security Track Project', 'Best Intelligence Track Project',

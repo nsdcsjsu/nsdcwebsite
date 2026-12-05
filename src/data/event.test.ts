@@ -28,9 +28,10 @@ describe('approved README-derived content contract', () => {
     expect(event.maximumTeamSize).toBe(4);
   });
 
-  it('has exactly four distinct tracks', () => {
-    expect(event.tracks.map(t => t.name)).toEqual(['Impact', 'Security', 'Intelligence', 'Best Use of Adobe Suite']);
-    expect(new Set(event.tracks.map(t => t.id)).size).toBe(4);
+  it('has exactly three distinct tracks', () => {
+    expect(event.tracks.map(t => t.name)).toEqual(['Impact', 'Security', 'Intelligence']);
+    expect(event.awards.find(a => a.name === 'Best Use of Adobe Suite')?.sponsor?.name).toBe('Adobe');
+    expect(new Set(event.tracks.map(t => t.id)).size).toBe(3);
     for (const track of event.tracks) expect(track.description.length).toBeGreaterThan(30);
   });
 

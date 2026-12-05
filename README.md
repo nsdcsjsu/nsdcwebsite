@@ -52,9 +52,6 @@ Build technology that keeps people, data, and systems safe. Projects can focus o
 **🧠 Intelligence**
 Build technology powered by AI and machine learning. Projects can use AI to solve problems, automate tasks, or create smarter experiences.
 
-**Best Use of Adobe Suite**
-Details to be announced.
-
 Teams choose **one track** when submitting.
 
 ## 🏆 Awards
@@ -62,7 +59,7 @@ Teams choose **one track** when submitting.
 - Best Impact Track Project
 - Best Security Track Project
 - Best Intelligence Track Project
-- Best Use of Adobe Suite
+- Best Use of Adobe Suite (prize sponsored by Adobe)
 
 ## 🌟 What You Get
 - Mentors to help you throughout the day

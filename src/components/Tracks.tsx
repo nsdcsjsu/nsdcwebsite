@@ -10,7 +10,7 @@ export function Tracks() {
       title="Choose your lens."
       description="Teams pick one track at submission."
     >
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-3">
         {event.tracks.map((track, index) => (
           <TrackCard key={track.id} track={track} index={index} />
         ))}
