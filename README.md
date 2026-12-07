@@ -52,14 +52,14 @@ Build technology that keeps people, data, and systems safe. Projects can focus o
 **🧠 Intelligence**
 Build technology powered by AI and machine learning. Projects can use AI to solve problems, automate tasks, or create smarter experiences.
 
-Teams choose **one track** when submitting, and every project is also eligible for **Best Overall**.
+Teams choose **one track** when submitting.
 
 ## 🏆 Awards
 
-- Best Overall Project
 - Best Impact Track Project
 - Best Security Track Project
 - Best Intelligence Track Project
+- Best Use of Adobe Suite (prize sponsored by Adobe)
 
 ## 🌟 What You Get
 - Mentors to help you throughout the day
@@ -68,7 +68,7 @@ Teams choose **one track** when submitting, and every project is also eligible f
 
 ## 🧑‍🤝‍🧑 Sponsors
 
-[Sponsor names and logos will go here]
+- Adobe
 
 Interested in sponsoring? Email us at nsdcsjsu@gmail.com.
 

@@ -2,7 +2,7 @@
 export type ApprovalStatus = 'confirmed_in_readme' | 'needs_event_approval';
 export type EventTrack = { id: string; name: string; description: string };
 export type ScheduleItem = { time: string; activity: string }; // HH:mm in America/Los_Angeles
-export type Award = { name: string };
+export type Award = { name: string; sponsor?: { name: string; logo: string } };
 export type FaqItem = { question: string; answer: string };
 
 export const event = {
@@ -21,7 +21,7 @@ export const event = {
   devpostUrl: null as string | null,
   rulesUrl: null as string | null,
   prizePoolAmount: null as number | null,
-  sponsors: [] as { name: string; image: string; href?: string }[],
+  sponsors: [{ name: 'Adobe', image: '/brand/sponsors/adobe-wordmark.svg' }] as { name: string; image?: string; href?: string }[],
   organizers: [] as { name: string; title?: string; image?: string }[],
   organizerName: 'National Student Data Corps at San Jose State University',
   summary:
@@ -38,10 +38,10 @@ export const event = {
     { id: 'intelligence', name: 'Intelligence', description: 'Build AI and machine-learning solutions to solve problems, automate tasks and create smarter experiences.' },
   ] satisfies EventTrack[],
   awards: [
-    { name: 'Best Overall Project' },
     { name: 'Best Impact Track Project' },
     { name: 'Best Security Track Project' },
     { name: 'Best Intelligence Track Project' },
+    { name: 'Best Use of Adobe Suite', sponsor: { name: 'Adobe', logo: '/brand/sponsors/adobe-wordmark.svg' } },
   ] satisfies Award[],
   schedule: [
     { time: '08:30', activity: 'Registration and check-in, breakfast, networking, and team formation' },
@@ -103,7 +103,7 @@ export const event = {
     {
       question: 'What are the tracks?',
       answer:
-        'Teams choose one track when submitting: Impact, Security, or Intelligence. Every project is also eligible for Best Overall.',
+        'Teams choose one track when submitting: Impact, Security, or Intelligence.',
     },
     {
       question: 'What do participants get?',

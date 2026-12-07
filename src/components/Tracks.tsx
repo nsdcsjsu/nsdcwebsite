@@ -7,8 +7,8 @@ export function Tracks() {
     <Section
       id="tracks"
       eyebrow="Tracks"
-      title="Choose a lens. Compete for Best Overall too."
-      description="Teams pick one track at submission. Every project remains eligible for Best Overall."
+      title="Choose your lens."
+      description="Teams pick one track at submission."
     >
       <div className="grid gap-4 lg:grid-cols-3">
         {event.tracks.map((track, index) => (
