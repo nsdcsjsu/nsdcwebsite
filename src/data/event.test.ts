@@ -11,6 +11,7 @@ const awardNames = [
   'Best Security Track Project',
   'Best Intelligence Track Project',
   'Best Use of Adobe Suite',
+  'Best Use of Adaption',
 ];
 
 describe('approved README-derived content contract', () => {
@@ -30,7 +31,6 @@ describe('approved README-derived content contract', () => {
 
   it('has exactly three distinct tracks', () => {
     expect(event.tracks.map(t => t.name)).toEqual(['Impact', 'Security', 'Intelligence']);
-    expect(event.awards.find(a => a.name === 'Best Use of Adobe Suite')?.sponsor?.name).toBe('Adobe');
     expect(new Set(event.tracks.map(t => t.id)).size).toBe(3);
     for (const track of event.tracks) expect(track.description.length).toBeGreaterThan(30);
   });
@@ -46,7 +46,7 @@ describe('approved README-derived content contract', () => {
     expect(event.schedule.find(s => /submissions due/i.test(s.activity))?.time).toBe('17:00');
   });
 
-  it('contains all four award categories', () => {
+  it('contains all five award categories', () => {
     expect(event.awards.map(a => a.name)).toEqual(awardNames);
   });
 
@@ -54,6 +54,14 @@ describe('approved README-derived content contract', () => {
     expect(event.registrationUrl).toBe('https://luma.com/sxb7ae0h');
     expect(event.contactEmail).toBe('nsdcsjsu@gmail.com');
     expect(event.codeOfConductUrl).toBe('https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md');
+  });
+
+  it('keeps sponsor prizes separate from tracks', () => {
+    const additional = event.awards.filter(a => a.kind === 'additional');
+    expect(additional.map(a => a.sponsorId)).toEqual(event.sponsors.map(s => s.id));
+    expect(event.tracks.map(t => t.id)).not.toContain('adobe');
+    expect(event.tracks.map(t => t.id)).not.toContain('adaption');
+    for (const sponsor of event.sponsors) expect(sponsor.url).toMatch(/^https:\/\//);
   });
 
   it('announces the community channel without configuring a platform', () => {
@@ -66,7 +74,8 @@ describe('approved README-derived content contract', () => {
     expect(event.devpostUrl).toBeNull();
     expect(event.rulesUrl).toBeNull();
     expect(event.prizePoolAmount).toBeNull();
-    expect(event.sponsors.map(s => s.name)).toEqual(['Adobe']);
+    expect(event.sponsors.map(s => s.name)).toEqual(['Adobe', 'Adaption']);
+    expect(event.sponsorTiers).toEqual([]);
     expect(JSON.stringify(event)).not.toMatch(/best overall/i);
     expect(event.location.approval).toBe('needs_event_approval');
   });

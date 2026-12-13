@@ -22,21 +22,23 @@ test('all required semantic sections exist', async ({ page }) => {
   }
 });
 
-test('three tracks and four awards are represented', async ({ page }) => {
+test('three tracks, three track prizes and two sponsor prizes are represented', async ({ page }) => {
   const tracks = page.locator('#tracks');
   for (const track of ['Impact', 'Security', 'Intelligence']) {
     await expect(tracks.getByRole('heading', { name: track, exact: true })).toBeVisible();
   }
   await expect(tracks.getByRole('heading', { level: 3 })).toHaveCount(3);
   const awards = page.locator('#awards');
-  const prizeLogo = awards.locator('li', { hasText: 'Best Use of Adobe Suite' }).getByRole('img', { name: 'Sponsored by Adobe' });
-  await prizeLogo.scrollIntoViewIfNeeded();
-  await expect.poll(() => prizeLogo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-  for (const award of [
-    'Best Use of Adobe Suite', 'Best Impact Track Project',
-    'Best Security Track Project', 'Best Intelligence Track Project',
-  ]) {
+  await expect(awards.getByRole('heading', { level: 3 })).toHaveText(['Track prizes', 'Additional prizes']);
+  for (const award of ['Best Impact Track Project', 'Best Security Track Project', 'Best Intelligence Track Project']) {
     await expect(awards.getByText(award, { exact: true })).toBeVisible();
+  }
+  for (const [award, sponsor] of [['Best Use of Adobe Suite', 'Adobe'], ['Best Use of Adaption', 'Adaption']]) {
+    const card = awards.locator('li', { hasText: award });
+    await expect(card).toContainText('any track');
+    const logo = card.getByRole('img', { name: `Sponsored by ${sponsor}` });
+    await logo.scrollIntoViewIfNeeded();
+    await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   }
 });
 
@@ -177,10 +179,64 @@ test('hero actions do not overlap or overflow on narrow screens', async ({ page 
   }
 });
 
-test('Adobe is listed as a sponsor and Best Overall is gone', async ({ page }) => {
+test('Best Overall is gone', async ({ page }) => {
   expect(await page.content()).not.toMatch(/best overall/i);
-  await page.goto('/sponsors');
-  const logo = page.locator('#sponsors li').getByRole('img', { name: 'Adobe', exact: true });
-  await expect(logo).toBeVisible();
-  await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+});
+
+test.describe('sponsor globe', () => {
+  const sponsors = [['Adobe', 'https://www.adobe.com/'], ['Adaption', 'https://adaptionlabs.ai/']] as const;
+
+  test('links each logo to its sponsor, with no prices on the page', async ({ page }) => {
+    await page.goto('/sponsors');
+    for (const [name, url] of sponsors) {
+      const link = page.getByTestId('sponsor-globe').getByRole('link', { name, exact: true });
+      await expect(link).toHaveAttribute('href', url);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect.poll(() => link.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    }
+    expect(await page.locator('main').innerText()).not.toContain('$');
+  });
+
+  test('spins, and the pause button stops it', async ({ page }) => {
+    await page.goto('/sponsors');
+    const item = page.getByTestId('sponsor-globe').locator('li').first();
+    const at = () => item.getAttribute('style');
+    const start = await at();
+    await expect.poll(at).not.toBe(start);
+    await page.getByRole('button', { name: 'Pause rotation' }).click();
+    const paused = await at();
+    await page.waitForTimeout(300);
+    expect(await at()).toBe(paused);
+  });
+
+  test('holds still with reduced motion, turns on drag without following the link', async ({ page, context }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/sponsors');
+    await expect(page.getByRole('button', { name: /rotation/ })).toHaveCount(0);
+    const globe = page.getByTestId('sponsor-globe');
+    const item = globe.locator('li').first();
+    const before = await item.getAttribute('style');
+    await page.waitForTimeout(300);
+    expect(await item.getAttribute('style')).toBe(before);
+    let opened = 0;
+    context.on('page', () => (opened += 1));
+    const box = (await item.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 + 90, box.y + box.height / 2, { steps: 6 });
+    await page.mouse.up();
+    expect(await item.getAttribute('style')).not.toBe(before);
+    await page.waitForTimeout(300);
+    expect(opened).toBe(0);
+  });
+
+  test('keyboard focus turns a logo to the front', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/sponsors');
+    const link = page.getByRole('link', { name: 'Adaption', exact: true });
+    for (let i = 0; i < 30 && !(await link.evaluate(el => el === document.activeElement)); i++) await page.keyboard.press('Tab');
+    await expect(link).toBeFocused();
+    const item = page.getByTestId('sponsor-globe').locator('li').nth(1);
+    await expect(item).toHaveCSS('opacity', /^(0\.9\d*|1)$/);
+  });
 });

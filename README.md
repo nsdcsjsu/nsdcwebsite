@@ -59,7 +59,8 @@ Teams choose **one track** when submitting.
 - Best Impact Track Project
 - Best Security Track Project
 - Best Intelligence Track Project
-- Best Use of Adobe Suite (prize sponsored by Adobe)
+- Best Use of Adobe Suite (additional prize sponsored by Adobe)
+- Best Use of Adaption (additional prize sponsored by Adaption)
 
 ## 🌟 What You Get
 - Mentors to help you throughout the day
@@ -69,6 +70,7 @@ Teams choose **one track** when submitting.
 ## 🧑‍🤝‍🧑 Sponsors
 
 - Adobe
+- Adaption
 
 Interested in sponsoring? Email us at nsdcsjsu@gmail.com.
 

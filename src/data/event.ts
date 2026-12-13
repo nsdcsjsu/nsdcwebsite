@@ -2,7 +2,18 @@
 export type ApprovalStatus = 'confirmed_in_readme' | 'needs_event_approval';
 export type EventTrack = { id: string; name: string; description: string };
 export type ScheduleItem = { time: string; activity: string }; // HH:mm in America/Los_Angeles
-export type Award = { name: string; sponsor?: { name: string; logo: string } };
+export type Award = { name: string; kind: 'track' | 'additional'; sponsorId?: string; eligibility?: string };
+// Tier (funding level) and role (co-host or not) are deliberately independent.
+export type Sponsor = {
+  id: string;
+  name: string;
+  logo: string;
+  url: string;
+  tier: string | null;
+  role: 'sponsor' | 'presenting';
+};
+// No price field: sponsorship pricing is never published on the site.
+export type SponsorTier = { id: string; name: string; benefits: string[] };
 export type FaqItem = { question: string; answer: string };
 
 export const event = {
@@ -21,7 +32,11 @@ export const event = {
   devpostUrl: null as string | null,
   rulesUrl: null as string | null,
   prizePoolAmount: null as number | null,
-  sponsors: [{ name: 'Adobe', image: '/brand/sponsors/adobe-wordmark.svg' }] as { name: string; image?: string; href?: string }[],
+  sponsors: [
+    { id: 'adobe', name: 'Adobe', logo: '/brand/sponsors/adobe-wordmark.svg', url: 'https://www.adobe.com/', tier: null, role: 'sponsor' },
+    { id: 'adaption', name: 'Adaption', logo: '/brand/sponsors/adaption-white.png', url: 'https://adaptionlabs.ai/', tier: null, role: 'sponsor' },
+  ] satisfies Sponsor[] as Sponsor[],
+  sponsorTiers: [] as SponsorTier[],
   organizers: [] as { name: string; title?: string; image?: string }[],
   organizerName: 'National Student Data Corps at San Jose State University',
   summary:
@@ -38,11 +53,12 @@ export const event = {
     { id: 'intelligence', name: 'Intelligence', description: 'Build AI and machine-learning solutions to solve problems, automate tasks and create smarter experiences.' },
   ] satisfies EventTrack[],
   awards: [
-    { name: 'Best Impact Track Project' },
-    { name: 'Best Security Track Project' },
-    { name: 'Best Intelligence Track Project' },
-    { name: 'Best Use of Adobe Suite', sponsor: { name: 'Adobe', logo: '/brand/sponsors/adobe-wordmark.svg' } },
-  ] satisfies Award[],
+    { name: 'Best Impact Track Project', kind: 'track' },
+    { name: 'Best Security Track Project', kind: 'track' },
+    { name: 'Best Intelligence Track Project', kind: 'track' },
+    { name: 'Best Use of Adobe Suite', kind: 'additional', sponsorId: 'adobe', eligibility: 'Open to teams from any track that use Adobe products.' },
+    { name: 'Best Use of Adaption', kind: 'additional', sponsorId: 'adaption', eligibility: 'Open to teams from any track. Criteria coming soon.' },
+  ] satisfies Award[] as Award[],
   schedule: [
     { time: '08:30', activity: 'Registration and check-in, breakfast, networking, and team formation' },
     { time: '09:00', activity: 'Welcome, rules, and hackathon theme' },

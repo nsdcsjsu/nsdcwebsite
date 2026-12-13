@@ -1,6 +1,6 @@
 import { event } from '../data/event';
-import { ExternalLink } from './ExternalLink';
 import { Section } from './Section';
+import { SponsorGlobe } from './SponsorGlobe';
 
 export function SponsorGrid() {
   return (
@@ -25,20 +25,24 @@ export function SponsorGrid() {
         </div>
       ) : (
         <>
-          <ul className="flex flex-wrap items-center justify-center gap-x-16 gap-y-10 py-8 sm:py-12">
-            {event.sponsors.map((sponsor) => {
-              const logo = sponsor.image ? (
-                <img src={sponsor.image} alt={sponsor.name} className="h-auto max-h-24 w-64 max-w-full object-contain sm:w-80" />
-              ) : (
-                <span className="font-display text-5xl font-bold text-snow sm:text-6xl">{sponsor.name}</span>
-              );
-              return (
-                <li key={sponsor.name} className="flex max-w-full justify-center">
-                  {sponsor.href ? <ExternalLink href={sponsor.href}>{logo}</ExternalLink> : logo}
-                </li>
-              );
-            })}
-          </ul>
+          <SponsorGlobe sponsors={event.sponsors} />
+          {event.sponsorTiers.length > 0 ? (
+            <div className="mt-12">
+              <h2 className="font-display text-2xl font-bold text-snow">Partnership tiers</h2>
+              <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {event.sponsorTiers.map((tier) => (
+                  <li key={tier.id} className="bezel rounded-xl border border-line bg-panel/80 p-5">
+                    <h3 className="font-display text-xl font-bold text-snow">{tier.name}</h3>
+                    <ul className="mt-2 space-y-1 text-sm text-fog">
+                      {tier.benefits.map((benefit) => (
+                        <li key={benefit}>{benefit}</li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <p className="mt-8 text-fog">
             Interested in sponsoring? Reach the organizing team at{' '}
             <a className="font-medium text-cta underline-offset-2 hover:underline" href={`mailto:${event.contactEmail}`}>
