@@ -8,3 +8,12 @@ test('homepage has no automatically detectable WCAG 2.1 A/AA violations', async 
     .analyze();
   expect(results.violations).toEqual([]);
 });
+
+test('sponsors page has no automatically detectable WCAG 2.1 A/AA violations', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/sponsors');
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});
